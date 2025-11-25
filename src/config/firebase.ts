@@ -1,6 +1,6 @@
 // src/config/firebase.ts
 import admin from 'firebase-admin';
-import serviceAccount from '../../serviceAccountKey.json';
+import serviceAccount from '../../blackend-36a49-firebase-adminsdk-fbsvc-4756573d45.json';
 
 if (!admin.apps.length) {
   admin.initializeApp({
