@@ -1,27 +1,23 @@
-// src/api/v1/errors/app-error.ts
-import { HTTP_STATUS, HttpStatusCode } from '../../../constants/http-status';
+// src/api/v1/errors/auth-error.ts
+import { AppError } from './app-error';
+import { HTTP_STATUS } from '../../../constants/http-status';
 
-export interface AppErrorOptions {
-  statusCode?: HttpStatusCode;
-  code?: string;
-  details?: unknown;
-  isOperational?: boolean;
+export class AuthError extends AppError {
+  constructor(message: string, code?: string, details?: unknown) {
+    super(message, {
+      statusCode: HTTP_STATUS.UNAUTHORIZED,
+      code: code ?? 'AUTH_ERROR',
+      details,
+    });
+  }
 }
 
-export class AppError extends Error {
-  public statusCode: HttpStatusCode;
-  public code?: string;
-  public details?: unknown;
-  public isOperational: boolean;
-
-  constructor(message: string, options: AppErrorOptions = {}) {
-    super(message);
-
-    this.statusCode = options.statusCode ?? HTTP_STATUS.INTERNAL_SERVER_ERROR;
-    this.code = options.code;
-    this.details = options.details;
-    this.isOperational = options.isOperational ?? true;
-
-    Error.captureStackTrace(this, this.constructor);
+export class ForbiddenError extends AppError {
+  constructor(message: string, code?: string, details?: unknown) {
+    super(message, {
+      statusCode: HTTP_STATUS.FORBIDDEN,
+      code: code ?? 'FORBIDDEN',
+      details,
+    });
   }
 }
